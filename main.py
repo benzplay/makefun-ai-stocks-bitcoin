@@ -1,31 +1,36 @@
 #!/usr/bin/env python3
-"""AI stocks or Bitcoin, one year out: a committed call with a reason."""
-import os
+# AI stocks against Bitcoin, twelve months, conviction required.
+# The checker below guards the length before anything is written.
+from pathlib import Path
 
-ENTRY = (
+LINE = (
     "AI stocks will beat Bitcoin over the next year: earnings compound while Bitcoin "
     "must find a new buyer for the same story, and cash flow wins when money gets expensive."
 )
-OUTPUT_PATH = "/output/entry.txt"
-MAX_CHARS = 180
+LIMIT = 180
+DESTINATION = Path("/output/entry.txt")
 
 
-def validate(text):
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError("entry length out of range")
-    if text != text.strip() or not text.strip():
-        raise ValueError("entry must not have surrounding whitespace")
-    if "\n" in text or "\r" in text or "\t" in text:
-        raise ValueError("entry must be one line")
-    return text
+def checked(line):
+    problems = []
+    if not line:
+        problems.append("the call is empty")
+    if len(line) > LIMIT:
+        problems.append("the call runs past %d characters" % LIMIT)
+    if line != line.strip():
+        problems.append("the call has padding at an edge")
+    if any(mark in line for mark in ("\n", "\r", "\t")):
+        problems.append("the call spills over one line")
+    if problems:
+        raise ValueError("; ".join(problems))
+    return line
 
 
-def main():
-    entry = validate(ENTRY)
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
-        handle.write(entry)
+def deliver():
+    text = checked(LINE)
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_text(text, encoding="utf-8", newline="")
 
 
 if __name__ == "__main__":
-    main()
+    deliver()
