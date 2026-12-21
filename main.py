@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""One sharp line calling AI stocks over Bitcoin for the next twelve months, and why."""
+"""AI stocks or Bitcoin, one year out: a committed call with a reason."""
 import os
 
-ENTRY = 'AI stocks will beat Bitcoin over the next year: earnings compound while Bitcoin must find a new buyer for the same story, and cash flow wins when money gets expensive.'
+ENTRY = (
+    "AI stocks will beat Bitcoin over the next year: earnings compound while Bitcoin "
+    "must find a new buyer for the same story, and cash flow wins when money gets expensive."
+)
 OUTPUT_PATH = "/output/entry.txt"
 MAX_CHARS = 180
 
